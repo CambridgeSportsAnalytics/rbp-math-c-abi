@@ -471,7 +471,9 @@ RbpStatus rbp_grid_options_set_attribute_combi(
     int32_t layout);
 
 /**
- * Length-K 0/1 mask of attributes that are on in every generated combination.
+ * Length-K 0/1 mask of attributes that at least 1% of the generated
+ * combinations turn on together. This is a floor: a search already at 1% is
+ * unchanged. Before math-lib 1.3.16 they were on in every combination.
  * Cannot be combined with ::rbp_grid_options_set_attribute_combi.
  */
 RbpStatus rbp_grid_options_set_required_attributes(
